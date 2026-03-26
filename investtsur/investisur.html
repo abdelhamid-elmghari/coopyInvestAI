@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoopInvest AI - Premium Cooperative Investment Platform</title>
+
+    <!-- Preconnect to External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- AOS (Animate on Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <!-- Logo -->
+            <div style="display: flex; align-items: center;">
+                <img src="../assets/logo_coopinvest.png" alt="CoopInvest AI Logo" style="height: 54px; width: auto; object-fit: contain;" />
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="desktop-menu">
+                <a href="investisur.html">Home</a>
+                <a href="#principles">About</a>
+                <a href="investesur_oppertunty.html">Investusement</a>
+                <a href="cooperative_morocco.html">Cooperatives</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <!-- Right Side Controls -->
+            <div class="nav-buttons">
+                <!-- Language Selector -->
+                <select id="langSelector" class="btn-icon"
+                    style="width: 50px; font-size: 12px; padding: 6px; cursor: pointer;">
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                    <option value="fr">FR</option>
+                    <option value="es">ES</option>
+                </select>
+
+                <!-- Dark Mode Toggle -->
+                <button id="darkModeToggle" class="btn-icon" title="Toggle Dark Mode">🌙</button>
+
+                <!-- Authentication Buttons -->
+                <button class="btn-secondary sm:block" onclick="window.location.href='login.html'"
+                    data-en="Investor Login" data-ar="دخول المستثمر" data-fr="Connexion Investisseur"
+                    data-es="Login de Inversor">Investor Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient">
+        <!-- Background Slider -->
+        <div class="hero-bg-carousel">
+            <div class="carousel-item"
+                style="background-image: url('./images/background/Berber-Carpet-Weaver-_-Moroccan-carpets.jpg');">
+            </div>
+            <div class="carousel-item"
+                style="background-image: url('./images/background/eTquBOrZJCY9vM8yDhbVqG712j4HOCi3.jfif');">
+            </div>
+            <div class="carousel-item"
+                style="background-image: url('./images/background/pexels-abdel-achkouk-2861018-30130315.jpg');">
+            </div>
+            <div class="carousel-item"
+                style="background-image: url('./images/background/pexels-karola-g-4219611.jpg');"></div>
+            <div class="carousel-item"
+                style="background-image: url('./images/background/tapis-bèrbère-fabrication-artisanale.jpg');">
+            </div>
+        </div>
+        <!-- Modern Dark Overlay -->
+        <div class="hero-overlay"></div>
+        <div class="container hero-content-wrapper">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center;">
+                <!-- Hero Content -->
+                <div class="hero-content" data-aos="fade-up">
+                    <h1 data-en="Invest in Cooperative Excellence" data-ar="استثمر في التعاونيات المتميزة"
+                        data-fr="Investir dans l'Excellence Coopérative"
+                        data-es="Invierta en la Excelencia Cooperativa">Invest in Cooperative Excellence</h1>
+                    <p data-en="Empower artisanal cooperatives in Morocco's oases. Unlock authentic products and sustainable returns with AI-driven insights."
+                        data-ar="مكّن التعاونيات الحرفية في واحات المغرب"
+                        data-fr="Autonomiser les coopératives artisanales"
+                        data-es="Empodera las cooperativas artesanales">Empower artisanal cooperatives in Morocco's
+                        oases. Unlock authentic products and sustainable returns with AI-driven insights.</p>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <button class="btn-primary" onclick="window.location.href='login.html'" data-en="Start Investing Now"
+                            data-ar="ابدأ الاستثمار الآن" data-fr="Commencez" data-es="Comience">Start Investing
+                            Now</button>
+                        <button class="btn-secondary" data-en="Watch The Demo" data-ar="شاهد العرض"
+                            data-fr="Voir la Démo" data-es="Ver la Demo">Watch The Demo</button>
+                    </div>
+                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.9);"
+                        data-en="✨ Join 5,000+ investors supporting 150+ cooperatives" data-ar="✨ انضم إلى 5000+ مستثمر"
+                        data-fr="✨ Rejoignez 5000+ investisseurs" data-es="✨ Únase a 5000+ inversores">✨ Join 5,000+
+                        investors supporting 150+ cooperatives</p>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Stats Section -->
+    <section style="background: var(--bg-secondary); padding: 64px 24px;">
+        <div class="container">
+            <div class="grid-4">
+                <div class="stat-card" data-aos="fade-up">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label" data-en="Active Cooperatives" data-ar="التعاونيات النشطة"
+                        data-fr="Coopératives Actives" data-es="Cooperativas Activas">Active Cooperatives</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number">$25M</div>
+                    <div class="stat-label" data-en="Capital Invested" data-ar="رأس المال المستثمر"
+                        data-fr="Capital Investi" data-es="Capital Invertido">Capital Invested</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number">5K+</div>
+                    <div class="stat-label" data-en="Active Investors" data-ar="المستثمرون"
+                        data-fr="Investisseurs Actifs" data-es="Inversores Activos">Active Investors</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label" data-en="Trust Score" data-ar="درجة الثقة" data-fr="Score de Confiance"
+                        data-es="Puntuación de Confianza">Trust Score</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principle of Cooperatives Section -->
+    <section id="principles" style="padding: 96px 24px;">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center;">
+                <div data-aos="fade-right">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--text-primary);">The Principle of
+                        Cooperatives</h2>
+                    <p
+                        style="font-size: 1.125rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+                        Moroccan cooperatives are built on the foundation of solidarity and collective growth. In the
+                        heart of our oases, artisanal producers join forces to preserve traditional knowledge while
+                        reaching global markets.
+                    </p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <span style="color: var(--primary-orange); font-size: 1.5rem;">✔</span>
+                            <span>Democratic ownership and control by members.</span>
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <span style="color: var(--primary-orange); font-size: 1.5rem;">✔</span>
+                            <span>Direct support for rural sustainable development.</span>
+                        </li>
+                        <li style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <span style="color: var(--primary-orange); font-size: 1.5rem;">✔</span>
+                            <span>Preservation of Moroccan cultural heritage.</span>
+                        </li>
+                    </ul>
+                    <!-- Discovery Button -->
+                    <div style="margin-top: 2rem;">
+                        <a href="cooperative_morocco.html" class="btn-primary" style="display: inline-block; padding: 1rem 2rem; text-decoration: none;">
+                            Discover Cooperatives of Morocco
+                        </a>
+                    </div>
+                </div>
+                <div data-aos="fade-left" style="position: relative;">
+                    <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                        <img src="../assets/images/cooperatives/about_heritage.png"
+                            alt="Rural Cooperative" style="width: 100%; display: block;">
+                    </div>
+                    <div
+                        style="position: absolute; bottom: -20px; right: -20px; background: var(--secondary-orange); color: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);">
+                        <div style="font-size: 2rem; font-weight: 800;">100%</div>
+                        <div style="font-size: 0.875rem;">Community Driven</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Find Cooperatives Section -->
+    <section id="find-coops"
+        style="padding: 96px 24px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);">
+        <div class="container" style="text-align: center;">
+            <div style="max-width: 800px; margin: 0 auto;" data-aos="zoom-in">
+                <div
+                    style="margin-bottom: 2rem; border-radius: 20px; overflow: hidden; height: 300px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <img src="../assets/images/cooperatives/find_partner.png"
+                        alt="Moroccan Oasis" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--secondary-orange);">Ready to find the
+                    right partner?</h2>
+                <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2.5rem;">
+                    Our platform connects you with verified cooperatives across the region. Start your investment
+                    journey today and track your impact in real-time.
+                </p>
+                <button class="btn-primary" onclick="window.location.href='investesur_oppertunty.html'"
+                    style="padding: 1rem 3rem; font-size: 1.25rem; background: var(--primary-orange); box-shadow: 0 8px 24px rgba(255, 107, 53, 0.2);">Find
+                    Cooperatives</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investor Contact Section (Agency Connection) -->
+    <section id="contact" style="padding: 96px 24px; background: var(--bg-secondary);">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: start;">
+                <!-- Contact Info -->
+                <div data-aos="fade-right">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--secondary-orange);">Connect with
+                        an Advisor</h2>
+                    <p
+                        style="font-size: 1.125rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                        Interested in a specific cooperative or need a tailored investment strategy? Our agency is here
+                        to guide you through the process and connect you with the right opportunities.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div
+                                style="width: 48px; height: 48px; background: rgba(255, 107, 53, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-orange);">
+                                📍</div>
+                            <div>
+                                <h4 style="font-size: 1rem; margin-bottom: 0.25rem;">Our Office</h4>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary);">Casablanca, Morocco</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div
+                                style="width: 48px; height: 48px; background: rgba(255, 107, 53, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-orange);">
+                                📧</div>
+                            <div>
+                                <h4 style="font-size: 1rem; margin-bottom: 0.25rem;">Email Us</h4>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary);">advisor@coopinvest.ai</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div
+                                style="width: 48px; height: 48px; background: rgba(255, 107, 53, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-orange);">
+                                📞</div>
+                            <div>
+                                <h4 style="font-size: 1rem; margin-bottom: 0.25rem;">Call Us</h4>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary);">+212 5XX XX XX XX</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="glass-effect"
+                    style="padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);"
+                    data-aos="fade-left">
+                    <form action="#" method="POST" style="display: flex; flex-direction: column; gap: 1.25rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label style="font-size: 0.875rem; font-weight: 600;">Full Name</label>
+                            <input type="text" placeholder="John Doe"
+                                style="padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary);">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label style="font-size: 0.875rem; font-weight: 600;">Contact Email</label>
+                            <input type="email" placeholder="john@example.com"
+                                style="padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary);">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label style="font-size: 0.875rem; font-weight: 600;">Message</label>
+                            <textarea placeholder="How can we help you?" rows="4"
+                                style="padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary); resize: none;"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem;">Send
+                            Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section class="hero-gradient" style="padding: 96px 24px;">
+        <div style="max-width: 896px; margin: 0 auto; text-align: center;">
+            <h2 style="color: white; margin-bottom: 1.5rem;" data-en="Ready to Make a Difference?"
+                data-ar="هل أنت مستعد؟" data-fr="Prêt?" data-es="¿Listo?">Ready to Make a Difference?</h2>
+            <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 2rem;"
+                data-en="Join thousands creating sustainable impact while building returns."
+                data-ar="انضم الآن وغيّر المستقبل" data-fr="Rejoignez des milliers" data-es="Únete a miles">Join
+                thousands creating sustainable impact while building returns.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="window.location.href='login.html'" data-en="Get Started Today"
+                    data-ar="ابدأ الآن" data-fr="Commencer" data-es="Empezar">Get Started Today</button>
+                <button class="btn-secondary" style="color: white; border-color: white;" data-en="Schedule a Demo"
+                    data-ar="احجز عرضاً" data-fr="Planifier" data-es="Programar">Schedule a Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- About -->
+                <div class="footer-section">
+                    <div class="logo-mark" style="margin-bottom: 1rem;">C</div>
+                    <p style="color: #aaa;" data-en="Connecting investors with cooperative excellence."
+                        data-ar="ربط المستثمرين بالتعاونيات المتميزة" data-fr="Connecter les investisseurs"
+                        data-es="Conectar inversores">Connecting investors with cooperative excellence.</p>
+                </div>
+
+                <!-- Company Links -->
+                <div class="footer-section">
+                    <h4 data-en="Company" data-ar="الشركة" data-fr="Entreprise" data-es="Empresa">Company</h4>
+                    <ul>
+                        <li><a href="#marketplace" data-en="About" data-ar="حول" data-fr="À Propos"
+                                data-es="Acerca de">About</a></li>
+                        <li><a href="#" data-en="Blog" data-ar="مدونة" data-fr="Blog" data-es="Blog">Blog</a></li>
+                        <li><a href="#" data-en="Press" data-ar="الصحافة" data-fr="Presse" data-es="Prensa">Press</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 data-en="Platform" data-ar="المنصة" data-fr="Plateforme" data-es="Plataforma">Platform</h4>
+                    <ul>
+                        <li><a href="investesur_oppertunty.html">Investusement</a></li>
+                        <li><a href="cooperative_morocco.html">Cooperatives</a></li>
+                        <li><a href="investisur.html">Home</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal Links -->
+                <div class="footer-section">
+                    <h4 data-en="Legal" data-ar="قانوني" data-fr="Légal" data-es="Legal">Legal</h4>
+                    <ul>
+                        <li><a href="#" data-en="Privacy" data-ar="الخصوصية" data-fr="Confidentialité"
+                                data-es="Privacidad">Privacy</a></li>
+                        <li><a href="#" data-en="Terms" data-ar="الشروط" data-fr="Conditions"
+                                data-es="Términos">Terms</a></li>
+                        <li><a href="#" data-en="Contact" data-ar="اتصل" data-fr="Contact"
+                                data-es="Contacto">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div
+                style="text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; margin-top: 2rem;">
+                <p style="color: #aaa;" data-en="© 2024 CoopInvest AI. All rights reserved."
+                    data-ar="© 2024 جميع الحقوق محفوظة" data-fr="© 2024 Tous droits réservés"
+                    data-es="© 2024 Todos los derechos reservados">© 2024 CoopInvest AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="./js/script.js"></script>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn"
+        style="position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%); color: white; border: none; border-radius: 50%; cursor: pointer; font-size: 24px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3); transition: all 0.3s ease;"
+        onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+    <script>
+        // Scroll to Top Button Visibility
+        window.addEventListener('scroll', function () {
+            const scrollBtn = document.getElementById('scrollToTopBtn');
+            if (window.pageYOffset > 300) {
+                scrollBtn.style.display = 'block';
+            } else {
+                scrollBtn.style.display = 'none';
+            }
+        });
+
+        // Add hover effect
+        const scrollBtn = document.getElementById('scrollToTopBtn');
+        if (scrollBtn) {
+            scrollBtn.addEventListener('mouseover', function () {
+                this.style.transform = 'translateY(-4px)';
+                this.style.boxShadow = '0 8px 20px rgba(0, 98, 51, 0.4)';
+            });
+            scrollBtn.addEventListener('mouseout', function () {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 4px 12px rgba(255, 107, 53, 0.3)';
+            });
+        }
+    </script>
+</body>
+
+</html>

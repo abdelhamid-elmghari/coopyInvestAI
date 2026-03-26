@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoopInvest AI — Coopérative Tifawin</title>
+    
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/animations.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    
+    <!-- Tailwind Script for Layout Only -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#A03B00', container: '#C94C00' },
+                        surface: { low: '#FFF1EA', lowest: '#FFFFFF', highest: '#FFDCC6' },
+                        onSurface: '#2B1607',
+                        onSurfaceVariant: '#594138'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[var(--background)]">
+    <!-- NAVBAR: Personalized -->
+    <nav class="fixed top-0 left-0 right-0 h-24 bg-[var(--surface-container-lowest)] z-50 px-12 flex items-center justify-between shadow-sunlight">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='home.html'">
+            <img src="../../assets/logo_coopinvest.png" alt="CoopInvest AI Logo" class="h-20 w-auto object-contain" />
+        </div>
+        <div class="hidden md:flex items-center gap-10">
+            <a href="home.html" class="label-md text-[var(--primary)] border-b-2 border-[var(--primary)] pb-1">Accueil</a>
+            <a href="#" class="label-md hover:text-[var(--primary)] transition-colors">Investisseurs</a>
+            <a href="products.html" class="label-md hover:text-[var(--primary)] transition-colors">Produits</a>
+            <a href="support.html" class="label-md hover:text-[var(--primary)] transition-colors">Support</a>
+            <a href="agent.html" class="label-md hover:text-[var(--primary)] transition-colors">Agent IA</a>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative">
+                <button class="w-12 h-12 bg-[var(--surface-container-low)] rounded-full flex items-center justify-center text-[var(--primary)] hover:scale-105 transition-all">🔔</button>
+                <span class="absolute top-0 right-0 w-4 h-4 bg-red-500 rounded-full border-2 border-white text-[8px] flex items-center justify-center text-white font-bold">3</span>
+            </div>
+            <button onclick="window.location.href='dashboard.html'" class="flex items-center gap-4 bg-[var(--surface-container-low)] pl-4 pr-2 py-1 rounded-full border border-[var(--outline-variant)] hover:border-[var(--primary)] hover:scale-105 transition-all text-left shadow-sm">
+                <span class="text-xs font-bold text-[var(--on-surface-variant)]">Coopérative Tifawin</span>
+                <div class="w-10 h-10 bg-[var(--on-surface)] rounded-full flex items-center justify-center text-white font-black text-sm">CT</div>
+            </button>
+            <button onclick="window.location.href='auth.html'" class="w-12 h-12 text-[var(--on-surface-variant)] opacity-40 hover:opacity-100 hover:text-[var(--primary)] transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-32 pb-20 px-12 max-w-[1500px] mx-auto space-y-24">
+        
+        <!-- HERO BANNER: Personalized Welcome -->
+        <section class="card-tonal bg-gradient-to-br from-[var(--surface-container-low)] to-[var(--surface-container-highest)] p-12 md:p-20 relative overflow-hidden rounded-[64px] shadow-sunlight">
+            <div class="absolute inset-0 opacity-5" style="background-image: url('https://www.transparenttextures.com/patterns/az-subtle.png');"></div>
+            <div class="flex flex-col lg:flex-row gap-20 items-center relative z-10">
+                <div class="max-w-3xl space-y-10 animate-fade-in">
+                    <div class="inline-flex items-center gap-3 px-5 py-2 bg-white rounded-full label-md text-[var(--primary)] shadow-sm">
+                        <span class="text-xl">👋</span> Bienvenue, Coopérative Tifawin
+                    </div>
+                    <h1 class="display-lg text-6xl leading-tight">Trouvez l'investisseur qui croit en votre projet.</h1>
+                    <p class="text-2xl text-[var(--on-surface-variant)] font-medium opacity-80">
+                        386 investisseurs actifs recherchent des opportunités comme la vôtre — artisanat, agriculture, tourisme solidaire et bien plus.
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="flex flex-col md:flex-row gap-4 pt-10">
+                        <div class="flex-1 relative">
+                            <span class="absolute left-6 top-1/2 -translate-y-1/2 opacity-30">🔍</span>
+                            <input type="text" placeholder="Chercher par secteur, pays, nom d'investisseur…" class="input-editorial w-full pl-14 py-6 text-xl shadow-sunlight" />
+                        </div>
+                        <button class="btn-primary px-12 text-xl">Chercher</button>
+                    </div>
+                </div>
+
+                <!-- Local Hero Image Overlay -->
+                <div class="relative w-full lg:w-1/3 animate-fade-in group">
+                     <div class="absolute inset-0 bg-[var(--primary)] rounded-[48px] rotate-3 scale-95 opacity-5"></div>
+                     <img src="../assets/images/pexels-sonniewing-34448175.jpg" class="w-full h-[450px] object-cover rounded-[40px] shadow-sunlight transition-transform duration-700 group-hover:scale-105" alt="Coopérative Tifawin" />
+                     <div class="glass-ai absolute bottom-8 left-[-20px] p-6 rounded-[24px] shadow-sunlight rotate-2">
+                        <p class="label-md text-[var(--primary)]">Authenticité Certifiée</p>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- INVESTORS SECTION -->
+        <section class="space-y-16">
+            <div class="space-y-4">
+                <h2 class="display-lg text-4xl">Investisseurs disponibles</h2>
+                <p class="text-xl text-[var(--on-surface-variant)] opacity-70">Parcourez les investisseurs actifs et contactez ceux qui correspondent à votre secteur.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="card-tonal bg-white p-10 space-y-8 shadow-sunlight flex flex-col hover:bg-[var(--surface-container-low)] transition-all">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="headline-md text-2xl">Atlas Capital</h4>
+                            <span class="label-md text-xs opacity-50">🇫🇷 France</span>
+                        </div>
+                        <span class="bg-blue-100 text-blue-700 label-md px-3 py-1 rounded-full">ESG</span>
+                    </div>
+                    <div class="flex gap-4 items-center border-y border-[var(--outline-variant)] py-4">
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Artisanat & Textile</p>
+                            <p class="text-[10px] opacity-40 uppercase font-black">Secteur</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[var(--primary)] font-black">⭐ 4.8</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed opacity-70 flex-1">Fonds d'impact européen spécialisé dans l'artisanat traditionnel et le commerce équitable méditerranéen.</p>
+                    <div class="pt-4 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs opacity-40">Min Investment</p>
+                            <p class="text-lg font-black">50k MAD</p>
+                        </div>
+                        <button class="btn-primary py-3 px-8 text-sm">Contacter</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-tonal bg-white p-10 space-y-8 shadow-sunlight flex flex-col hover:bg-[var(--surface-container-low)] transition-all">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="headline-md text-2xl">Gulf Horizons Fund</h4>
+                            <span class="label-md text-xs opacity-50">🇦🇪 Dubaï</span>
+                        </div>
+                        <span class="bg-green-100 text-green-700 label-md px-3 py-1 rounded-full">Impact</span>
+                    </div>
+                    <div class="flex gap-4 items-center border-y border-[var(--outline-variant)] py-4">
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Agroalimentaire</p>
+                            <p class="text-[10px] opacity-40 uppercase font-black">Secteur</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[var(--primary)] font-black">⭐ 4.6</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed opacity-70 flex-1">Investisseur du Golfe orienté vers les produits alimentaires biologiques et les exportations vers les marchés arabes.</p>
+                    <div class="pt-4 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs opacity-40">Min Investment</p>
+                            <p class="text-lg font-black">100k MAD</p>
+                        </div>
+                        <button class="btn-primary py-3 px-8 text-sm">Contacter</button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-tonal bg-white p-10 space-y-8 shadow-sunlight flex flex-col hover:bg-[var(--surface-container-low)] transition-all">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="headline-md text-2xl">MRE Invest</h4>
+                            <span class="label-md text-xs opacity-50">🇲🇦 Diaspora</span>
+                        </div>
+                        <span class="bg-orange-100 text-orange-700 label-md px-3 py-1 rounded-full">MRE</span>
+                    </div>
+                    <div class="flex gap-4 items-center border-y border-[var(--outline-variant)] py-4">
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Tous secteurs</p>
+                            <p class="text-[10px] opacity-40 uppercase font-black">Secteur</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[var(--primary)] font-black">⭐ 4.9</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed opacity-70 flex-1">Réseau de Marocains résidant à l'étranger souhaitant investir dans leur pays d'origine via les coopératives.</p>
+                    <div class="pt-4 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs opacity-40">Min Investment</p>
+                            <p class="text-lg font-black">20k MAD</p>
+                        </div>
+                        <button class="btn-primary py-3 px-8 text-sm">Contacter</button>
+                    </div>
+                </div>
+
+                <!-- Card 4, 5, 6 follows similar pattern... -->
+                <!-- EcoFund Maroc -->
+                <div class="card-tonal bg-white p-10 space-y-8 shadow-sunlight flex flex-col hover:bg-[var(--surface-container-low)] transition-all">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="headline-md text-2xl">EcoFund Maroc</h4>
+                            <span class="label-md text-xs opacity-50">🇲🇦 Casablanca</span>
+                        </div>
+                        <span class="bg-green-100 text-green-700 label-md px-3 py-1 rounded-full">Vert</span>
+                    </div>
+                    <div class="flex gap-4 items-center border-y border-[var(--outline-variant)] py-4">
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Agriculture & Argan</p>
+                            <p class="text-[10px] opacity-40 uppercase font-black">Secteur</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[var(--primary)] font-black">⭐ 4.5</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed opacity-70 flex-1">Fonds local dédié aux coopératives durables : argan, miel et plantes médicinales.</p>
+                    <div class="pt-4 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs opacity-40">Min Investment</p>
+                            <p class="text-lg font-black">30k MAD</p>
+                        </div>
+                        <button class="btn-primary py-3 px-8 text-sm">Contacter</button>
+                    </div>
+                </div>
+
+                <!-- Mediterranea Ventures -->
+                <div class="card-tonal bg-white p-10 space-y-8 shadow-sunlight flex flex-col hover:bg-[var(--surface-container-low)] transition-all">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="headline-md text-2xl">Mediterranea</h4>
+                            <span class="label-md text-xs opacity-50">🇪🇸 Espagne</span>
+                        </div>
+                        <span class="bg-blue-100 text-blue-700 label-md px-3 py-1 rounded-full">ESG</span>
+                    </div>
+                    <div class="flex gap-4 items-center border-y border-[var(--outline-variant)] py-4">
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Tourisme solidaire</p>
+                            <p class="text-[10px] opacity-40 uppercase font-black">Secteur</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[var(--primary)] font-black">⭐ 4.7</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed opacity-70 flex-1">Focalisé sur l'écotourisme, les gîtes ruraux et les expériences culturelles au Maghreb.</p>
+                    <div class="pt-4 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs opacity-40">Min Investment</p>
+                            <p class="text-lg font-black">75k MAD</p>
+                        </div>
+                        <button class="btn-primary py-3 px-8 text-sm">Contacter</button>
+                    </div>
+                </div>
+
+                <!-- Nordic Impact -->
+                <div class="card-tonal bg-white p-10 space-y-8 shadow-sunlight flex flex-col hover:bg-[var(--surface-container-low)] transition-all">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="headline-md text-2xl">Nordic Impact</h4>
+                            <span class="label-md text-xs opacity-50">🇸🇪 Suède</span>
+                        </div>
+                        <span class="bg-green-100 text-green-700 label-md px-3 py-1 rounded-full">Impact</span>
+                    </div>
+                    <div class="flex gap-4 items-center border-y border-[var(--outline-variant)] py-4">
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Pêche durable</p>
+                            <p class="text-[10px] opacity-40 uppercase font-black">Secteur</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[var(--primary)] font-black">⭐ 4.8</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed opacity-70 flex-1">Spécialisé dans la pêche responsable et la transformation des produits de la mer.</p>
+                    <div class="pt-4 flex justify-between items-end">
+                        <div>
+                            <p class="text-xs opacity-40">Min Investment</p>
+                            <p class="text-lg font-black">60k MAD</p>
+                        </div>
+                        <button class="btn-primary py-3 px-8 text-sm">Contacter</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI SPOTLIGHT: Generative Profile -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center py-20 bg-[var(--surface-container-low)] rounded-[64px] px-12 md:px-24">
+            <div class="space-y-12">
+                <h2 class="display-lg text-4xl">Votre profil investisseur prêt en minutes</h2>
+                <div class="space-y-10">
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-[var(--primary)] text-white flex items-center justify-center rounded-2xl font-black italic shadow-sunlight">1</div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-xl">Décrivez votre coopérative</p>
+                            <p class="text-sm opacity-60">Secteur, région, nombre de membres et vos produits phares.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-[var(--primary)] text-white flex items-center justify-center rounded-2xl font-black italic shadow-sunlight">2</div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-xl">L'IA génère votre profil</p>
+                            <p class="text-sm opacity-60">Traduction, structuration et mise en valeur automatique (FR/EN).</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-[var(--primary)] text-white flex items-center justify-center rounded-2xl font-black italic shadow-sunlight">3</div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-xl">Les investisseurs vous trouvent</p>
+                            <p class="text-sm opacity-60">Votre fiche devient visible par tous les investisseurs inscrits.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary px-12 py-5 text-lg">Générer mon profil avec l'IA →</button>
+            </div>
+
+            <!-- Preview Card -->
+            <div class="glass-ai p-12 rounded-[48px] shadow-sunlight space-y-8 animate-float">
+                <div class="flex justify-between items-center">
+                    <span class="label-md text-[var(--primary)] bg-white px-4 py-2 rounded-full shadow-sm">Profil généré par IA</span>
+                    <span class="text-xs font-bold opacity-30">⭐ Score IA : 87/100</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <img src="../assets/images/pexels-karola-g-4219611.jpg" class="w-16 h-16 rounded-full object-cover border-2 border-[var(--primary)] shadow-sm" alt="Artisan" />
+                    <div class="space-y-1">
+                        <h3 class="headline-md text-2xl">Coopérative Tifawin</h3>
+                        <p class="label-md text-[var(--secondary)] text-[10px]">Artisanat & Textile</p>
+                    </div>
+                </div>
+                <p class="text-xs opacity-50">📍 Drâa-Tafilalet · 👥 42 membres</p>
+                <p class="text-lg leading-relaxed italic opacity-80 border-l-4 border-[var(--primary)] pl-6">
+                    "Cooperative specializing in handwoven Berber rugs using ancestral techniques... 42 artisans produce authentic Amazigh textiles for international markets."
+                </p>
+                <div class="flex gap-3">
+                    <span class="bg-[var(--surface-container-highest)] px-3 py-1 rounded-lg text-[10px] font-black tracking-widest uppercase">ESG</span>
+                    <span class="bg-[var(--surface-container-highest)] px-3 py-1 rounded-lg text-[10px] font-black tracking-widest uppercase">Authentic</span>
+                    <span class="bg-[var(--surface-container-highest)] px-3 py-1 rounded-lg text-[10px] font-black tracking-widest uppercase">Export-ready</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECENT ACTIVITY Table -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div class="space-y-12">
+                <h2 class="display-lg text-4xl">Activité récente</h2>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-[32px] flex justify-between items-center shadow-sunlight hover:translate-x-3 transition-transform">
+                        <div class="flex items-center gap-6">
+                            <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center">💬</div>
+                            <p class="font-medium">**Gulf Horizons Fund** a consulté votre profil</p>
+                        </div>
+                        <span class="text-[10px] opacity-30 font-black uppercase">Il y a 2h</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-[32px] flex justify-between items-center shadow-sunlight hover:translate-x-3 transition-transform">
+                        <div class="flex items-center gap-6">
+                            <div class="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center">✅</div>
+                            <p class="font-medium">Votre produit *Tapis Berbère XL* a été publié</p>
+                        </div>
+                        <span class="text-[10px] opacity-30 font-black uppercase">Il y a 5h</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-[32px] flex justify-between items-center shadow-sunlight hover:translate-x-3 transition-transform">
+                        <div class="flex items-center gap-6">
+                            <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-full flex items-center justify-center">📩</div>
+                            <p class="font-medium">Nouveau message de **MRE Invest**</p>
+                        </div>
+                        <span class="text-[10px] opacity-30 font-black uppercase">Hier</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT PREVIEW -->
+            <div class="space-y-12">
+                <div class="flex justify-between items-end">
+                    <h2 class="display-lg text-4xl">Produits en vedette</h2>
+                    <a href="products.html" class="label-md text-[var(--primary)] hover:underline">Voir tout →</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="card-tonal bg-white p-6 shadow-sunlight flex gap-6 items-center">
+                        <img src="../assets/images/pexels-mag-photography-1501456-30236992.jpg" class="w-24 h-24 object-cover rounded-2xl flex-shrink-0 shadow-sm" alt="Tapis Berbère XL" />
+                        <div>
+                            <h5 class="font-bold">Tapis Berbère XL</h5>
+                            <p class="text-[10px] opacity-50 uppercase">🧵 Tapis & Textile</p>
+                            <p class="text-[var(--primary)] font-black mt-2">1,200 MAD</p>
+                        </div>
+                    </div>
+                    <div class="card-tonal bg-white p-6 shadow-sunlight flex gap-6 items-center">
+                        <img src="../assets/images/pexels-othmane-ettalbi-2148497459-30218482.jpg" class="w-24 h-24 object-cover rounded-2xl flex-shrink-0 shadow-sm" alt="Argan Bio" />
+                        <div>
+                            <h5 class="font-bold">Huile d'Argan Bio</h5>
+                            <p class="text-[10px] opacity-50 uppercase">🌿 Huile & Cosmétique</p>
+                            <p class="text-[var(--primary)] font-black mt-2">180 MAD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AGENT CTA BANNER -->
+        <section class="py-12">
+            <div class="bg-gradient-to-r from-[#7A2800] to-[var(--primary)] rounded-[64px] p-20 text-center text-white shadow-sunlight relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/az-subtle.png');"></div>
+                <div class="max-w-2xl mx-auto space-y-10 relative z-10">
+                    <h2 class="display-lg text-white">Vous avez des questions ?</h2>
+                    <p class="text-xl opacity-80 font-medium">Notre agent IA répond en arabe, français et anglais. Conseils et génération 24h/24.</p>
+                    <button class="bg-white text-[var(--primary)] px-12 py-6 rounded-full font-black text-xl hover:scale-105 transition-all shadow-2xl" onclick="window.location.href='agent.html'">Parler à l'agent IA 🤖</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[var(--surface-container-low)] pt-32 pb-12 px-12 relative overflow-hidden border-t border-[var(--outline-variant)]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-20 relative z-10 border-b border-[var(--outline-variant)] pb-20 mb-12">
+            <div class="space-y-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-[var(--primary)] rounded-xl flex items-center justify-center text-white font-black italic">🍃</div>
+                    <span class="font-heading text-2xl font-bold text-[var(--on-surface)]">CoopInvest AI</span>
+                </div>
+                <p class="text-xs text-[var(--on-surface-variant)] leading-relaxed italic">Connecter les coopératives aux opportunités mondiales.</p>
+            </div>
+            <div class="space-y-6">
+                <h5 class="label-md font-black">Plateforme</h5>
+                <ul class="space-y-4">
+                    <li><a href="home.html" class="text-sm font-bold text-[var(--on-surface-variant)] hover:text-[var(--primary)] transition-colors">Accueil</a></li>
+                    <li><a href="#" class="text-sm font-bold text-[var(--on-surface-variant)] hover:text-[var(--primary)] transition-colors">Investisseurs</a></li>
+                    <li><a href="products.html" class="text-sm font-bold text-[var(--on-surface-variant)] hover:text-[var(--primary)] transition-colors">Produits</a></li>
+                </ul>
+            </div>
+            <div class="space-y-6">
+                <h5 class="label-md font-black">Ressources</h5>
+                <ul class="space-y-4">
+                    <li><a href="support.html" class="text-sm font-bold text-[var(--on-surface-variant)] hover:text-[var(--primary)] transition-colors">Support</a></li>
+                    <li><a href="agent.html" class="text-sm font-bold text-[var(--on-surface-variant)] hover:text-[var(--primary)] transition-colors">Agent IA</a></li>
+                </ul>
+            </div>
+            <div class="space-y-8">
+                <div class="w-full h-full flex flex-col justify-end">
+                    <p class="text-[10px] font-black uppercase tracking-[4px] opacity-30">Hackathon Team · Maroc 🇲🇦</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[4px] font-black opacity-30">
+            <span>© 2025 CoopInvest AI</span>
+            <div class="flex gap-10">
+                <a href="#">Conditions</a>
+                <a href="#">Confidentialité</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="../js/animations.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.initPageAnimations) window.initPageAnimations();
+        });
+    </script>
+
+    <!-- Universal Night Mode Toggle -->
+    <button id='floating-theme-toggle' onclick='toggleTheme()' style='position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: var(--primary, #A03B00); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s;' onmouseover='this.style.transform="scale(1.1)"' onmouseout='this.style.transform="scale(1)"'>🌙</button>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            const btn = document.getElementById('floating-theme-toggle');
+            if(btn) btn.innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.addEventListener("DOMContentLoaded", () => {
+                const btn = document.getElementById('floating-theme-toggle');
+                if(btn) btn.innerText = '☀️';
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoopInvest AI — Tableau de Bord</title>
+    
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/animations.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    
+    <!-- Tailwind Script for Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#A03B00', container: '#C94C00' },
+                        surface: { low: '#FFF1EA', lowest: '#FFFFFF', highest: '#FFDCC6' },
+                        onSurface: '#2B1607',
+                        onSurfaceVariant: '#594138'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[var(--background)] font-body text-[var(--on-surface)] transition-colors duration-300">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 h-24 bg-[var(--surface-container-lowest)] z-50 px-12 flex items-center justify-between shadow-sunlight border-b border-[var(--outline-variant)]">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='home.html'">
+            <img src="../../assets/logo_coopinvest.png" alt="CoopInvest AI Logo" class="h-20 w-auto object-contain" />
+        </div>
+        <div class="hidden md:flex items-center gap-10">
+            <a href="home.html" class="label-md hover:text-[var(--primary)] transition-colors">Accueil</a>
+            <a href="dashboard.html" class="label-md text-[var(--primary)] border-b-2 border-[var(--primary)] pb-1">Tableau de Bord</a>
+            <a href="products.html" class="label-md hover:text-[var(--primary)] transition-colors">Produits</a>
+            <a href="agent.html" class="label-md hover:text-[var(--primary)] transition-colors">Agent IA</a>
+        </div>
+        <div class="flex items-center gap-6">
+            <button class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-2">
+                ⭐ Passer Pro
+            </button>
+            <button onclick="window.location.href='dashboard.html'" class="flex items-center gap-4 bg-[var(--surface-container-low)] pl-4 pr-2 py-1 rounded-full border border-[var(--outline-variant)] hover:border-[var(--primary)] hover:scale-105 transition-all text-left shadow-sm">
+                <span class="text-xs font-bold text-[var(--on-surface-variant)]">Coopérative Tifawin</span>
+                <div class="w-10 h-10 bg-[var(--on-surface)] rounded-full flex items-center justify-center text-white font-black text-sm">CT</div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-36 pb-20 px-6 md:px-12 max-w-[1500px] mx-auto space-y-12">
+        
+        <!-- HEADER & PRO BANNER -->
+        <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 animate-fade-in">
+            <div>
+                <h1 class="display-lg text-5xl mb-2">Mon Espace Coopérative</h1>
+                <p class="text-xl text-[var(--on-surface-variant)] opacity-70">Gérez vos informations et optimisez votre visibilité avec l'IA.</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-[#101828] to-[#1D2939] text-white p-6 rounded-[24px] shadow-2xl max-w-md flex items-center gap-6 shrink-0 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500 rounded-full blur-[60px] opacity-20"></div>
+                <div class="text-4xl">🚀</div>
+                <div>
+                    <h3 class="font-bold text-lg text-yellow-400">Passez à CoopInvest PRO</h3>
+                    <p class="text-sm opacity-80 mb-3">Obtenez 10x plus de visibilité auprès des investisseurs et un Agent IA illimité.</p>
+                    <button class="bg-yellow-400 text-gray-900 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-wider hover:bg-yellow-300 transition-colors">
+                        Mettre à niveau (199 MAD/mois)
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- LEFT COLUMN: Edit Informations -->
+            <section class="card-tonal bg-[var(--surface-container-lowest)] p-10 md:p-12 shadow-sunlight rounded-[40px] border border-[var(--outline-variant)] animate-fade-in" style="animation-delay: 0.1s;">
+                <div class="mb-10 flex items-center justify-between">
+                    <div>
+                        <h2 class="headline-md text-3xl mb-2">Informations de Profil</h2>
+                        <p class="text-sm opacity-60">Ces données seront visibles par les investisseurs.</p>
+                    </div>
+                    <div class="w-16 h-16 bg-[var(--surface-container-highest)] rounded-full flex items-center justify-center text-2xl">📝</div>
+                </div>
+
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Informations mises à jour !');">
+                    <div class="space-y-2">
+                        <label class="label-md block">Nom de la Coopérative</label>
+                        <input class="w-full bg-[var(--surface-container-low)] border border-[var(--outline-variant)] rounded-2xl px-5 py-4 focus:outline-none focus:border-[var(--primary)] transition-colors" value="Coopérative Tifawin" type="text" required/>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="label-md block">Secteur d'Activité</label>
+                            <select class="w-full bg-[var(--surface-container-low)] border border-[var(--outline-variant)] rounded-2xl px-5 py-4 focus:outline-none focus:border-[var(--primary)] transition-colors">
+                                <option>Artisanat & Textile</option>
+                                <option>Agriculture & Bio</option>
+                                <option>Tourisme Solidaire</option>
+                                <option>Éco-matériaux</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="label-md block">Région (Maroc)</label>
+                            <select class="w-full bg-[var(--surface-container-low)] border border-[var(--outline-variant)] rounded-2xl px-5 py-4 focus:outline-none focus:border-[var(--primary)] transition-colors">
+                                <option>Drâa-Tafilalet</option>
+                                <option>Souss-Massa</option>
+                                <option>Marrakech-Safi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="label-md block">Description Courte</label>
+                        <textarea class="w-full bg-[var(--surface-container-low)] border border-[var(--outline-variant)] rounded-2xl px-5 py-4 focus:outline-none focus:border-[var(--primary)] transition-colors resize-none" rows="4">Coopérative de 42 artisanes spécialisée dans le tissage à la main de tapis berbères et objets décoratifs selon les méthodes ancestrales Amazigh.</textarea>
+                    </div>
+
+                    <div class="pt-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-green-600 opacity-0 transition-opacity" id="save-msg">✓ Enregistré avec succès</span>
+                        <button type="submit" class="bg-[var(--primary)] text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-[var(--primary-container)] hover:-translate-y-1 transition-all" onclick="document.getElementById('save-msg').style.opacity=1; setTimeout(()=>document.getElementById('save-msg').style.opacity=0, 3000)">
+                            Sauvegarder les modifications
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RIGHT COLUMN: AI Agent Optimization (File Upload) -->
+            <section class="space-y-8 animate-fade-in" style="animation-delay: 0.2s;">
+                
+                <div class="card-tonal bg-[var(--surface-container-highest)] p-10 md:p-12 shadow-sunlight rounded-[40px] border border-[var(--outline-variant)] relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 text-[180px] opacity-10 blur-sm pointer-events-none">🤖</div>
+                    
+                    <h2 class="headline-md text-3xl mb-4">Nourrir votre Agent IA</h2>
+                    <p class="text-sm opacity-80 mb-8 leading-relaxed">
+                        Pour que l'Agent IA puisse générer des traductions parfaites et répondre aux questions complexes des investisseurs étrangers, téléversez vos documents (business plan, rapports financiers, certifications bio, brochures). Il s'entraînera automatiquement sur vos données !
+                    </p>
+
+                    <!-- Drag & Drop Area -->
+                    <div class="border-2 border-dashed border-[var(--primary)] bg-[var(--surface-container-lowest)] rounded-[32px] p-12 flex flex-col items-center justify-center text-center hover:bg-white transition-colors cursor-pointer group">
+                        <div class="w-20 h-20 bg-[var(--surface-container-low)] rounded-full flex items-center justify-center text-4xl mb-4 group-hover:scale-110 group-hover:bg-[var(--primary)] group-hover:text-white transition-all shadow-sm">
+                            📄
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Cliquez ou glissez vos fichiers ici</h4>
+                        <p class="text-xs opacity-50 uppercase tracking-wider font-bold">PDF, DOCX, CSV (Max 15 MB)</p>
+                    </div>
+
+                    <!-- Uploaded Files List -->
+                    <div class="mt-8 space-y-4">
+                        <h5 class="label-md">Fichiers analysés par l'IA (2)</h5>
+                        
+                        <div class="bg-[var(--surface-container-lowest)] p-4 rounded-2xl flex items-center justify-between border border-[var(--outline-variant)] shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-xl font-bold">P</div>
+                                <div>
+                                    <p class="font-bold text-sm">Certification_Ecocert_2025.pdf</p>
+                                    <p class="text-[10px] opacity-50">Analysé le 25 Mars 2026 • 2.4 MB</p>
+                                </div>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded">Appris 100%</span>
+                        </div>
+                        
+                        <div class="bg-[var(--surface-container-lowest)] p-4 rounded-2xl flex items-center justify-between border border-[var(--outline-variant)] shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-xl font-bold">W</div>
+                                <div>
+                                    <p class="font-bold text-sm">Brochure_Tapis_Description_Darija.docx</p>
+                                    <p class="text-[10px] opacity-50">Analysé le 22 Mars 2026 • 1.1 MB</p>
+                                </div>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded">Appris 100%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[var(--surface-container-low)] py-8 px-12 border-t border-[var(--outline-variant)]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[4px] font-black opacity-30">
+            <span>© 2026 CoopInvest AI</span>
+            <div class="flex gap-10 mt-4 md:mt-0">
+                <a href="#">Conditions</a>
+                <a href="#">Confidentialité</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Universal Night Mode Toggle -->
+    <button id='floating-theme-toggle' onclick='toggleTheme()' style='position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: var(--primary, #A03B00); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s;' onmouseover='this.style.transform="scale(1.1)"' onmouseout='this.style.transform="scale(1)"'>🌙</button>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            const btn = document.getElementById('floating-theme-toggle');
+            if(btn) btn.innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.addEventListener("DOMContentLoaded", () => {
+                const btn = document.getElementById('floating-theme-toggle');
+                if(btn) btn.innerText = '☀️';
+            });
+        }
+    </script>
+</body>
+</html>

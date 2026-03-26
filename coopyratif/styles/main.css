@@ -1,0 +1,108 @@
+/* main.css - The Earth & Ether Framework */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Surface Palette */
+    --background: #FFF8F5;
+    --surface: #FFF8F5;
+    --surface-container-low: #FFF1EA;
+    --surface-container-lowest: #FFFFFF;
+    --surface-container-highest: #FFDCC6;
+    --surface-variant: #F5E0D6;
+    --surface-dim: #FBD2B9;
+    
+    /* Primary Palette (Earth) */
+    --primary: #A03B00;
+    --primary-container: #C94C00;
+    --on-primary: #FFFFFF;
+    
+    /* Secondary & Tertiary (Accents) */
+    --secondary: #9E421A;
+    --tertiary: #815200;
+    --tertiary-container: #A26800;
+    
+    /* Text (Ink) */
+    --on-surface: #2B1607;
+    --on-surface-variant: #594138;
+    
+    /* Others */
+    --outline-variant: rgba(225, 191, 179, 0.2); /* Ghost Border at 20% */
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--background);
+    color: var(--on-surface);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Typography Tokens */
+.display-lg {
+    font-family: 'Noto Serif', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.headline-md {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.title-lg {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.375rem;
+    font-weight: 500;
+}
+
+.label-md {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--on-surface-variant);
+}
+
+/* No-Line Rule: Globally remove section borders */
+section, nav, header {
+    border: none !important;
+}
+
+/* Arabic Leading Rule */
+[lang="ar"], .arabic-text {
+    line-height: 1.8 !important;
+}
+
+body { transition: background-color 0.4s ease, color 0.4s ease; }
+body.dark-mode {
+    --background: #1A0D05;
+    --surface: #1A0D05;
+    --surface-container-low: #2B1607;
+    --surface-container-lowest: #140A04;
+    --surface-container-highest: #3D291F;
+    --surface-variant: #594138;
+    --surface-dim: #211108;
+    
+    --primary: #FFA87D;
+    --primary-container: #A03B00;
+    --on-primary: #381000;
+    
+    --secondary: #FFB594;
+    --tertiary: #FFC06C;
+    --tertiary-container: #815200;
+    
+    --on-surface: #FFE7DE;
+    --on-surface-variant: #D7C4BB;
+    
+    --outline-variant: rgba(255, 231, 222, 0.1);
+}

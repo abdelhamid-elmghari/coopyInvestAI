@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Dashboard - CoopInvest AI</title>
+
+    <!-- Preconnect to External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+    <style>
+        /* Dashboard Grid */
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        /* Chart Container with better shadows */
+        .chart-container {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body.dark-mode .chart-container {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .chart-container:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        .chart-title {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-size: 1.125rem;
+        }
+        /* Sidebar with better styling */
+        
+        .sidebar {
+            width: 280px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border-right: 1px solid var(--border-color);
+            padding: 24px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 40;
+            box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+        }
+        /* Main Content */
+        
+        .main-content {
+            margin-left: 280px;
+            padding: 32px;
+            min-height: 100vh;
+            background: var(--bg-primary);
+        }
+        /* Sidebar Items with better interactions */
+        
+        .sidebar-item {
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .sidebar-item svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+        }
+        
+        .sidebar-item:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transform: translateX(4px);
+        }
+        
+        .sidebar-item.active {
+            background: rgba(0, 98, 51, 0.08); /* Primary orange with opacity */
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+        /* Top Navigation */
+        
+        .top-nav {
+            background: var(--bg-secondary);
+            padding: 20px 28px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 32px;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode .top-nav {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .top-nav h1 {
+            font-size: 1.75rem;
+            margin: 0;
+        }
+        /* Portfolio Table */
+        
+        .portfolio-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+        
+        .portfolio-table th {
+            background: var(--bg-secondary);
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--primary-orange);
+            font-size: 0.95rem;
+        }
+        
+        .portfolio-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        
+        .portfolio-table tbody tr {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .portfolio-table tbody tr:hover {
+            background: rgba(0, 98, 51, 0.03);
+            box-shadow: inset 4px 0 0 var(--primary-orange);
+            transform: scale(1.01);
+        }
+        body.dark-mode .portfolio-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        /* Progress Bar */
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            border-radius: 5px;
+            transition: width 0.6s ease;
+        }
+        /* Scroll to Top Button */
+        
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: none;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        #scrollToTopBtn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-content {
+                padding: 24px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                transition: left 0.3s ease;
+                height: 100vh;
+            }
+            .sidebar.open {
+                left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 16px;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .chart-container {
+                padding: 1.5rem;
+            }
+            .top-nav {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            .portfolio-table {
+                font-size: 0.875rem;
+            }
+            .portfolio-table th,
+            .portfolio-table td {
+                padding: 12px 8px;
+            }
+            #scrollToTopBtn {
+                width: 45px;
+                height: 45px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem;">
+            <div class="logo-mark">C</div>
+            <h3 style="color: var(--text-primary); margin: 0;">CoopInvest</h3>
+        </div>
+
+        <nav style="display: flex; flex-direction: column; gap: 0.25rem;">
+            <div class="sidebar-item active">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                Dashboard
+            </div>
+            <div class="sidebar-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+                Portfolio
+            </div>
+            <div class="sidebar-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+                Performance
+            </div>
+            <div class="sidebar-item" onclick="window.location.href='investisur.html#marketplace'">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Marketplace
+            </div>
+            <div class="sidebar-item" onclick="window.location.href='../html/shop.html'">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Shop
+            </div>
+            <div class="sidebar-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                Settings
+            </div>
+            <div class="sidebar-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile
+            </div>
+        </nav>
+
+        <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+            <button class="btn-secondary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="window.location.href='investisur.html'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                Back to Home
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <div>
+                <h1 style="font-size: 1.75rem; margin-bottom: 0.25rem; font-weight: 700;">Welcome Back!</h1>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Here's your investment portfolio overview</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button id="darkModeToggle" class="btn-icon" title="Toggle Dark Mode" style="border: none; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">🌙</button>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="dashboard-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div class="card" data-aos="fade-up">
+                <h4 style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Invested</h4>
+                <div class="stat-number">$45.2K</div>
+                <p style="font-size: 0.75rem; color: var(--success);">↑ 12% this month</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <h4 style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Portfolio Value</h4>
+                <div class="stat-number">$52.8K</div>
+                <p style="font-size: 0.75rem; color: var(--success);">↑ 8.5% gain</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <h4 style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Monthly Returns</h4>
+                <div class="stat-number">$2.4K</div>
+                <p style="font-size: 0.75rem; color: var(--success);">↑ Compound growth</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <h4 style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Active Investments</h4>
+                <div class="stat-number">8</div>
+                <p style="font-size: 0.75rem; color: var(--primary-orange);">2 pending</p>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+            <!-- Performance Chart -->
+            <div class="chart-container">
+                <h3 class="chart-title">Portfolio Performance (6 Months)</h3>
+                <canvas id="performanceChart" style="max-height: 300px;"></canvas>
+            </div>
+
+            <!-- Asset Allocation Chart -->
+            <div class="chart-container">
+                <h3 class="chart-title">Asset Allocation</h3>
+                <canvas id="allocationChart" style="max-height: 280px;"></canvas>
+            </div>
+        </div>
+
+        <!-- Portfolio Details -->
+        <div class="card" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="margin: 0; font-size: 1.25rem;">Your Investments</h3>
+                <button class="btn-secondary btn-small" style="font-size: 0.85rem; padding: 6px 16px;">View Full Report</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="portfolio-table">
+                <thead>
+                    <tr>
+                        <th>Cooperative</th>
+                        <th>Location</th>
+                        <th>Amount Invested</th>
+                        <th>Progress</th>
+                        <th>Return</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>🌹 Rose Valley Collective</strong>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary);">Premium Rose Water</p>
+                        </td>
+                        <td>Kelaat Mgouna</td>
+                        <td>$8,500</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 68%;"></div>
+                            </div>
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">68%</span>
+                        </td>
+                        <td><span style="color: var(--success); font-weight: 600;">+$680</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>🌴 Date Palm Oasis</strong>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary);">Medjool Dates</p>
+                        </td>
+                        <td>Errachidia</td>
+                        <td>$12,000</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">45%</span>
+                        </td>
+                        <td><span style="color: var(--success); font-weight: 600;">+$1,200</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>🌿 Tinghir Herbs</strong>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary);">Medicinal Plants</p>
+                        </td>
+                        <td>Tinghir</td>
+                        <td>$6,500</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 52%;"></div>
+                            </div>
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">52%</span>
+                        </td>
+                        <td><span style="color: var(--success); font-weight: 600;">+$520</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+            <button class="btn-primary" onclick="window.location.href='investesur_oppertunty.html'">Explore More Opportunities</button>
+            <button class="btn-secondary" onclick="window.location.href='index.html'">Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="./js/script.js"></script>
+
+    <script>
+        // Initialize AOS
+        if (typeof AOS !== 'undefined') {
+            AOS.init();
+        }
+
+        // Scroll to Top Button
+        window.addEventListener('scroll', function() {
+            const scrollBtn = document.getElementById('scrollToTopBtn');
+            if (window.pageYOffset > 300) {
+                scrollBtn.style.display = 'block';
+            } else {
+                scrollBtn.style.display = 'none';
+            }
+        });
+
+        // Performance Chart
+        const perfCtx = document.getElementById('performanceChart');
+        if (perfCtx) {
+            const performanceChart = new Chart(perfCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Portfolio Value ($)',
+                        data: [35000, 38000, 42000, 45000, 48500, 52800],
+                        borderColor: '#006233', // Primary orange equivalent (Deep Green)
+                        backgroundColor: 'rgba(0, 98, 51, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#006233',
+                        pointBorderColor: 'white',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+        options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                display: true,
+                labels: {
+                    color: 'var(--text-primary)',
+                    font: {
+                        family: "'Inter', sans-serif"
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                ticks: {
+                    color: 'var(--text-secondary)'
+                },
+                grid: {
+                    color: 'var(--border-color)'
+                }
+            },
+            x: {
+                ticks: {
+                    color: 'var(--text-secondary)'
+                },
+                grid: {
+                    display: false
+                }
+            }
+        }
+        }
+        });
+        }
+
+        // Asset Allocation Chart
+        const allocationCtx = document.getElementById('allocationChart');
+        if (allocationCtx) {
+            const allocationChart = new Chart(allocationCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Roses', 'Dates', 'Herbs', 'Other'],
+                    datasets: [{
+                        data: [35, 38, 20, 7],
+                        backgroundColor: [
+                            '#006233', /* Deep Green */
+                            '#004B20', /* Darker Green */
+                            '#D4AF37', /* Gold Accent */
+                            '#8F9DAE'  /* Gray */
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'var(--text-primary)',
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoopShop - Authentic Products</title>
+
+    <!-- Preconnect to External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- AOS (Animate on Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <style>
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-color: var(--primary-orange);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(0, 98, 51, 0.2);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        
+        .search-box input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            background: var(--bg-primary);
+            box-shadow: 0 0 0 4px rgba(0, 98, 51, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div class="logo-mark">C</div>
+                <span class="logo-text">CoopInvest AI</span>
+            </div>
+
+            <div class="desktop-menu">
+                <a href="shop.html" style="color: var(--primary-orange); border-bottom: 2px solid var(--primary-orange);">Shop</a>
+                <a href="index.html#marketplace">Invest</a>
+                <a href="./dashboard.html">Dashboard</a>
+            </div>
+
+            <div class="nav-buttons">
+                <select id="langSelector" class="btn-icon" style="width: 50px; font-size: 12px; padding: 6px;">
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                    <option value="fr">FR</option>
+                    <option value="es">ES</option>
+                </select>
+                <button id="darkModeToggle" class="btn-icon" title="Toggle Dark Mode">🌙</button>
+                <button class="btn-primary" onclick="window.location.href='./dashboard.html'">Go to Dashboard</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section style="padding: 80px 24px 60px; background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%); text-align: center; border-bottom: 1px solid var(--border-color);">
+        <div class="container" style="max-width: 800px;">
+            <h1 style="margin-bottom: 1rem; font-size: 2.5rem; letter-spacing: -0.5px;">Authentic Cooperative Products</h1>
+            <p style="color: var(--text-secondary); font-size: 1.15rem; line-height: 1.7;">Buy directly from the source. Support Moroccan artisans and farmers by purchasing premium authentic goods.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section style="padding: 64px 24px;">
+        <div class="container">
+            <!-- Search & Filter -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search cooperatives...">
+                <button class="btn-primary">Search</button>
+            </div>
+
+            <!-- Filter Tags -->
+            <div class="filter-bar">
+                <button class="filter-btn active">All Categories</button>
+                <button class="filter-btn">Rose & Flowers 🌹</button>
+                <button class="filter-btn">Dates & Palms 🌴</button>
+                <button class="filter-btn">Herbs & Oils 🌿</button>
+                <button class="filter-btn">Artisan Crafts 🎨</button>
+            </div>
+
+            <!-- Cooperatives Grid -->
+            <div class="grid-3" style="gap: 2rem; margin-bottom: 3rem;">
+                
+                <!-- Product 1 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://elhoracare.com/cdn/shop/products/rose-water-morocco.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Rose Products</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">ماء الورد 125مل</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">ماء ورد طبيعي 100% مستخرج من ورد الدمشق في قلعة مڭونة</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">25–45 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="50" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://www.amazighrose.com/cdn/shop/files/rose-oil-kelaat-mgouna.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Rose Products</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">زيت الورد الأساسي 10مل</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">زيت ورد مركز فاخر يستخدم في التجميل والعلاج الطبيعي</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">150–350 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="100" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://www.bioriental.com/cdn/shop/products/savon-rose-kelaat-mgouna.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Rose Products</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">صابون الورد</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">صابون طبيعي مصنوع يدوياً من الورد</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">15–30 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="150" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://www.bioriental.com/cdn/shop/products/boutons-rose-seches-mgouna.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Rose Products</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">بتلات الورد المجففة</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">بتلات ورد مجففة تستخدم للشاي والتجميل</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">20–40 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="200" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://moroccanmedjooldates.com/wp-content/uploads/medjool-dates-errachidia-morocco.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Dates</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">تمر المجهول</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">تمر فاخر من الرشيدية معروف بجودته العالية</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">60–150 درهم / 1كغ</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="250" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://www.medjoolstar.com/images/mejhoul-dates-errachidia.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Dates</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">تمور متنوعة</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">مجموعة متنوعة من تمور تافيلالت الطبيعية</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">15–60 درهم / 1كغ</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="300" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://mysources.fr/cdn/shop/products/miel-thym-sauvage-errachidia.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Honey</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">عسل الزعتر</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">عسل طبيعي من الزعتر البري في الرشيدية</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">60–120 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="350" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://ahuney.fr/wp-content/uploads/miel-jujubier-errachidia-ziz.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Honey</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">عسل السدر</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">عسل سدر طبيعي عالي الجودة</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">100–250 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="400" style="overflow: hidden;">
+                    <div style="height: 200px; background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">🌿</div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Essential Oils</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">زيت الزعتر</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">زيت طبيعي مستخرج من الزعتر يستخدم في العلاج</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">40–80 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="450" style="overflow: hidden;">
+                    <div style="height: 200px; background: linear-gradient(135deg, var(--bg-secondary) 0%, #D4AF37 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">🌱</div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Essential Oils</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">زيت إكليل الجبل</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">زيت عطري مفيد للشعر والصحة</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">35–70 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="500" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Berber_carpet_Morocco.jpg/1200px-Berber_carpet_Morocco.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Handicrafts</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">سجادة أمازيغية</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">سجادة تقليدية مصنوعة يدوياً من طرف حرفيين محليين</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">300–3000 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="550" style="overflow: hidden;">
+                    <div style="height: 200px; background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Berber_jewelry_Morocco.jpg/1200px-Berber_jewelry_Morocco.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Handicrafts</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">مجوهرات أمازيغية</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">مجوهرات فضية تقليدية بتصميم أمازيغي</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">100–500 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 13 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="600" style="overflow: hidden;">
+                    <div style="height: 200px; background: linear-gradient(135deg, #FF9933 0%, #CC0000 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">🌸</div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Spices</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">الزعفران</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">زعفران طبيعي عالي الجودة من الجنوب المغربي</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">30–60 درهم / 1غ</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 14 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="650" style="overflow: hidden;">
+                    <div style="height: 200px; background: linear-gradient(135deg, #006233 0%, #A2C11C 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">🍃</div>
+                    <div class="product-info" style="padding: 1.5rem;">
+                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Herbs</span>
+                        <h3 class="product-title" style="margin: 0.5rem 0;">نباتات طبية مجففة</h3>
+                        <p class="product-description" style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">مجموعة نباتات طبيعية تستخدم في العلاج التقليدي</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price" style="font-weight: 800; font-size: 1.125rem; color: var(--text-primary);">8–30 درهم</span>
+                            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px;">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More -->
+            <div style="text-align: center;">
+                <button class="btn-secondary" onclick="loadMore(this, 'opportunities')">Load More Opportunities</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="hero-gradient" style="padding: 64px 24px;">
+        <div style="max-width: 896px; margin: 0 auto; text-align: center;">
+            <h2 style="color: white; margin-bottom: 1.5rem;">Start Your Investment Journey</h2>
+            <p style="font-size: 1.125rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 2rem;">Choose an opportunity above or return to explore our dashboard</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="goToPage('dashboard')">View Your Investment Portfolio</button>
+                <button class="btn-secondary" style="color: white; border-color: white;" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="logo-mark" style="margin-bottom: 1rem;">C</div>
+                    <p style="color: #aaa;">Connecting investors with cooperative excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="./dashboard.html">Dashboard</a></li>
+                        <li><a href="#">My Investments</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; margin-top: 2rem;">
+                <p style="color: #aaa;">© 2024 CoopInvest AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="../js/script.js"></script>
+
+    <script>
+        // Initialize AOS
+        if (typeof AOS !== 'undefined') {
+            AOS.init();
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                console.log('Filtering by: ' + this.textContent);
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            console.log('Searching for: ' + this.value);
+        });
+    </script>
+
+    <!-- Universal Night Mode Toggle -->
+    <button id='floating-theme-toggle' onclick='toggleTheme()' style='position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: var(--primary, #A03B00); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s;' onmouseover='this.style.transform="scale(1.1)"' onmouseout='this.style.transform="scale(1)"'>🌙</button>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            const btn = document.getElementById('floating-theme-toggle');
+            if(btn) btn.innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.addEventListener("DOMContentLoaded", () => {
+                const btn = document.getElementById('floating-theme-toggle');
+                if(btn) btn.innerText = '☀️';
+            });
+        }
+    </script>
+</body>
+
+
+</html>

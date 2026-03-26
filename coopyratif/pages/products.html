@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventaire — Saffron Horizon</title>
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/animations.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#A03B00', container: '#C94C00' },
+                        surface: { low: '#FFF1EA', lowest: '#FFFFFF' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[var(--background)]">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 h-24 bg-[var(--surface-container-lowest)] z-50 px-12 flex items-center justify-between shadow-sunlight">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='home.html'">
+            <div class="w-10 h-10 bg-[var(--primary)] rounded-xl flex items-center justify-center text-white font-black italic">🍃</div>
+            <span class="font-heading text-2xl font-bold text-[var(--on-surface)]">CoopInvest <span class="text-[var(--primary-container)]">AI</span></span>
+        </div>
+        <div class="hidden md:flex items-center gap-12">
+            <a href="home.html" class="label-md hover:text-[var(--primary)] transition-colors">Accueil</a>
+            <a href="products.html" class="label-md text-[var(--primary)] border-b-2 border-[var(--primary)] pb-1">Produits</a>
+            <a href="support.html" class="label-md hover:text-[var(--primary)] transition-colors">Support</a>
+            <a href="agent.html" class="label-md hover:text-[var(--primary)] transition-colors">Agent IA</a>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="w-12 h-12 bg-[var(--surface-container-low)] rounded-full flex items-center justify-center text-[var(--primary)]">🔔</div>
+            <div class="w-12 h-12 bg-[var(--on-surface)] rounded-full flex items-center justify-center text-white font-black">CT</div>
+        </div>
+    </nav>
+
+    <main class="pt-40 pb-20 px-12 max-w-[1400px] mx-auto">
+        <div class="flex justify-between items-end mb-16">
+            <div class="space-y-4">
+                <span class="label-md text-[var(--primary)] italic">Produits Traditionnels</span>
+                <h2 class="display-lg">Inventaire Artisanal</h2>
+            </div>
+            <button onclick="openAddModal()" class="btn-primary">+ Ajouter un Produit</button>
+        </div>
+
+        <!-- Add Product Modal -->
+        <div id="add-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-12 bg-black/40 backdrop-blur-xl animate-fade-in">
+            <div class="card-tonal bg-white max-w-2xl w-full p-16 space-y-12 relative animate-slide-up shadow-2xl rounded-[56px]">
+                <button onclick="closeAddModal()" class="absolute top-8 right-8 text-2xl opacity-30 hover:opacity-100 transition-opacity">✕</button>
+                <div class="text-center space-y-4">
+                    <h3 class="display-lg text-4xl leading-tight">Comment souhaitez-vous ajouter votre produit ?</h3>
+                    <p class="text-[var(--on-surface-variant)] opacity-60">Choisissez la méthode qui vous convient le mieux.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Option 1: AI Agent -->
+                    <div onclick="window.location.href='agent.html'" class="card-tonal bg-[var(--surface-container-low)] p-10 space-y-6 cursor-pointer hover:bg-[var(--primary)] hover:text-white transition-all group active:scale-95">
+                        <div class="w-16 h-16 bg-[var(--primary)] text-white group-hover:bg-white group-hover:text-[var(--primary)] rounded-2xl flex items-center justify-center text-4xl shadow-sunlight">🤖</div>
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-xl">Via l'Agent IA</h4>
+                            <p class="text-sm opacity-60 group-hover:text-white/80">L'IA génère la description, traduit et optimise votre fiche produit.</p>
+                        </div>
+                    </div>
+
+                    <!-- Option 2: Manual -->
+                    <div onclick="alert('Ouverture du formulaire manuel (Prototype)')" class="card-tonal bg-[var(--surface-container-low)] p-10 space-y-6 cursor-pointer hover:bg-[var(--on-surface)] hover:text-white transition-all group active:scale-95">
+                        <div class="w-16 h-16 bg-[var(--on-surface-variant)] text-white group-hover:bg-white group-hover:text-[var(--on-surface)] rounded-2xl flex items-center justify-center text-4xl shadow-sunlight">✍️</div>
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-xl">Manuellement</h4>
+                            <p class="text-sm opacity-60 group-hover:text-white/80">Remplissez vous-même les détails techniques et importez vos photos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center pt-8">
+                    <button onclick="closeAddModal()" class="label-md opacity-40 hover:opacity-100 hover:text-[var(--primary)]">Annuler</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <!-- Product 1: Dates Traditonelles -->
+            <div class="card-tonal group shadow-sunlight">
+                <div class="h-64 rounded-[24px] overflow-hidden mb-8">
+                    <img src="../assets/images/pexels-mag-photography-1501456-30236992.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Dattes Medjool" />
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="label-md text-[var(--primary)] opacity-60">Récolte Oasis 2025</span>
+                    </div>
+                    <h4 class="headline-md">Dattes Medjool de Tradition</h4>
+                    <p class="text-sm opacity-70">Séchage naturel sous le soleil de l'oasis. Qualité export Grade A.</p>
+                    <div class="pt-6 flex justify-between items-center border-t border-[var(--outline-variant)]">
+                        <span class="text-2xl font-black text-[var(--primary)]">85 MAD <span class="text-xs opacity-40">/kg</span></span>
+                        <button class="btn-secondary py-3 px-6 text-xs">Aperçu</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2: Saffron -->
+            <div class="card-tonal group shadow-sunlight">
+                <div class="h-64 rounded-[24px] overflow-hidden mb-8">
+                    <img src="../assets/images/pexels-sonniewing-34448175.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Safran" />
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="label-md text-[var(--primary)] opacity-60">Grade III AOP</span>
+                    </div>
+                    <h4 class="headline-md">Safran Pur de Taliouine</h4>
+                    <p class="text-sm opacity-70">Stigmates cueillis à l'aube. Concentration maximale en crocine.</p>
+                    <div class="pt-6 flex justify-between items-center border-t border-[var(--outline-variant)]">
+                        <span class="text-2xl font-black text-[var(--primary)]">140 MAD <span class="text-xs opacity-40">/g</span></span>
+                        <button class="btn-secondary py-3 px-6 text-xs">Aperçu</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3: Argan -->
+            <div class="card-tonal group shadow-sunlight">
+                <div class="h-64 rounded-[24px] overflow-hidden mb-8">
+                    <img src="../assets/images/pexels-othmane-ettalbi-2148497459-30218482.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Huile d'Argan" />
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <span class="label-md text-[var(--primary)] opacity-60">Bio & Équitable</span>
+                    </div>
+                    <h4 class="headline-md">Huile d'Argan Alimentaire</h4>
+                    <p class="text-sm opacity-70">Pressée à froid par la coopérative Atlas Argan.</p>
+                    <div class="pt-6 flex justify-between items-center border-t border-[var(--outline-variant)]">
+                        <span class="text-2xl font-black text-[var(--primary)]">180 MAD <span class="text-xs opacity-40">/250ml</span></span>
+                        <button class="btn-secondary py-3 px-6 text-xs">Aperçu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- JS Logic for Modal -->
+    <script>
+        function openAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close on ESC
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAddModal();
+        });
+    </script>
+
+    <!-- Universal Night Mode Toggle -->
+    <button id='floating-theme-toggle' onclick='toggleTheme()' style='position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: var(--primary, #A03B00); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s;' onmouseover='this.style.transform="scale(1.1)"' onmouseout='this.style.transform="scale(1)"'>🌙</button>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            const btn = document.getElementById('floating-theme-toggle');
+            if(btn) btn.innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.addEventListener("DOMContentLoaded", () => {
+                const btn = document.getElementById('floating-theme-toggle');
+                if(btn) btn.innerText = '☀️';
+            });
+        }
+    </script>
+</body>
+
+</html>

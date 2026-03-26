@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medjool Dates Collective - Premium Oasis Heritage</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <style>
+        .hero-section {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('../assets/images/cooperatives/coop_dates.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .badge-premium {
+            background: var(--primary-orange);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            padding: 80px 0;
+            align-items: center;
+        }
+
+        .map-wrapper {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border: 1px solid var(--border-color);
+            height: 450px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 40px 0;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .address-box {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 6px solid var(--primary-orange);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 968px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="logo-mark">C</div>
+                <span class="logo-text">CoopInvest</span>
+            </div>
+            <div class="desktop-menu">
+                <a href="investisur.html">Home</a>
+                <a href="investesur_oppertunty.html">Investusement</a>
+                <a href="cooperative_morocco.html">Cooperatives</a>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="window.location.href='login.html'">Investor Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-section">
+        <div class="container" data-aos="fade-up">
+            <span class="badge-premium">Official Cooperative</span>
+            <h1 style="font-size: clamp(3rem, 10vw, 5.5rem); line-height: 1; margin-bottom: 1.5rem;">The Medjool <br><span style="color: var(--primary-orange);">Heritage</span></h1>
+            <p style="font-size: 1.5rem; max-width: 800px; margin: 0 auto; opacity: 0.9;">Preserving the "King of Dates" in the heart of Morocco's Tafilalet oasis.</p>
+        </div>
+    </header>
+
+    <!-- Definition Section -->
+    <section style="padding: 100px 0;">
+        <div class="container">
+            <div class="info-grid">
+                <div data-aos="fade-right">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: var(--text-primary);">What is the Medjool Dates Cooperative?</h2>
+                    <p style="font-size: 1.15rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+                        The Medjool Dates Collective is a union of over 120 local families in the **Errachidia** and **Tinghir** regions. Together, they manage over 2,500 hectares of palm groves, specializing in the cultivation of the world-famous Medjool date.
+                    </p>
+                    <p style="font-size: 1.15rem; color: var(--text-secondary); line-height: 1.8;">
+                        Known as the "King of Dates" for their large size, soft texture, and rich, caramel-like flavor, Medjool dates from this region are cultivated using traditional oasis farming techniques passed down through centuries, now enhanced by modern organic practices.
+                    </p>
+                    
+                    <div class="address-box">
+                        <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Our Location</h4>
+                        <p style="margin: 0; color: var(--text-secondary);">Route Nationale 10, Oasis de Tafilalet,<br>B.P. 45, Tinghir, Morocco</p>
+                        <p style="margin-top: 1rem; font-weight: 700; color: var(--primary-orange);">Open: Mon - Sat | 08:00 - 18:00</p>
+                    </div>
+                </div>
+                
+                <div class="map-wrapper" data-aos="fade-left">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108924.96585121!2d-5.60223!3d31.5144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdb32f654b4d7c57%3A0x7d6f5f9e30a5f8!2sTinghir!5e0!3m2!1sen!2sma!4v1711327700000!5m2!1sen!2sma" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Highlights -->
+            <div class="grid-3" style="margin-top: 4rem;">
+                <div class="card" data-aos="fade-up">
+                    <h3 style="color: var(--primary-orange); margin-bottom: 1rem;">100% Organic</h3>
+                    <p style="color: var(--text-secondary);">No pesticides or synthetic fertilizers. Pure nature from the desert soil.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <h3 style="color: var(--primary-orange); margin-bottom: 1rem;">Traditional Craft</h3>
+                    <p style="color: var(--text-secondary);">Harvested by hand by skilled oasis farmers using ancestral methods.</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <h3 style="color: var(--primary-orange); margin-bottom: 1rem;">Community First</h3>
+                    <p style="color: var(--text-secondary);">Empowering over 500 workers with sustainable wages and social support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section style="background: var(--bg-secondary); padding: 100px 0;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Visual Heritage</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 3rem;">A glimpse into our oasis and daily operations.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in">
+                    <img src="../assets/images/cooperatives/coop_dates.png" alt="Medjool Dates Closeup">
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="../assets/images/cooperatives/find_partner.png" alt="Oasis Market">
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="../assets/images/cooperatives/hero-header.png" alt="Oasis Landscape">
+                </div>
+            </div>
+
+            <button class="btn-primary" style="margin-top: 2rem; padding: 16px 40px;" onclick="window.location.href='investesur_oppertunty.html'">Invest in this Collective</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 60px 0; border-top: 1px solid var(--border-color);">
+        <div class="container" style="text-align: center;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-bottom: 2rem;">
+                <div class="logo-mark">C</div>
+                <span class="logo-text">CoopInvest</span>
+            </div>
+            <p style="color: var(--text-secondary);">&copy; 2024 CoopInvest AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+
+</html>

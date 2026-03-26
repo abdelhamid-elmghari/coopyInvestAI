@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoopInvest AI — Connexion & Inscription</title>
+    
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/animations.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#A03B00', container: '#C94C00' },
+                        surface: { low: '#FFF1EA', lowest: '#FFFFFF', highest: '#FFDCC6' },
+                        onSurface: '#2B1607',
+                        onSurfaceVariant: '#594138'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .pattern-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30-30-30z' fill='%23A03B00' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-[var(--background)] font-body text-[var(--on-surface)] overflow-x-hidden">
+    <main class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+        <!-- Left Panel: Organic Editorialism (Brand & Story) -->
+        <section class="relative bg-[var(--primary)] text-white overflow-hidden hidden lg:flex flex-col justify-center px-16 xl:px-24">
+            <div class="relative z-10 space-y-12">
+                <div class="flex items-center justify-center w-full pb-8">
+                    <img src="../../assets/logo_coopinvest.png" alt="CoopInvest AI Logo" class="w-full max-w-[400px] object-contain" />
+                </div>
+
+                <div class="max-w-lg space-y-10">
+                    <h2 class="display-lg text-5xl leading-tight">L'économie solidaire numérique.</h2>
+                    
+                    <ul class="space-y-8">
+                        <li class="flex items-start gap-4 group animate-fade-in" style="animation-delay: 0.2s;">
+                            <span class="material-symbols-outlined text-[#FFB347] transition-transform group-hover:scale-110" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            <div>
+                                <p class="headline-md text-xl text-white">Investisseurs Internationaux</p>
+                                <p class="opacity-70 font-medium">Accès direct aux capitaux et partenaires mondiaux.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 group animate-fade-in" style="animation-delay: 0.4s;">
+                            <span class="material-symbols-outlined text-[#FFB347] transition-transform group-hover:scale-110" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            <div>
+                                <p class="headline-md text-xl text-white">Traduction IA Multilingue</p>
+                                <p class="opacity-70 font-medium">Traduisez votre vision du Darija vers le Français et l'Anglais.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 group animate-fade-in" style="animation-delay: 0.6s;">
+                            <span class="material-symbols-outlined text-[#FFB347] transition-transform group-hover:scale-110" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            <div>
+                                <p class="headline-md text-xl text-white">Marketplace B2B Premium</p>
+                                <p class="opacity-70 font-medium">Mise en valeur de vos produits pour le marché international.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+
+        </section>
+
+        <!-- Right Panel: Tonal Layering (Auth Forms) -->
+        <section class="bg-[var(--surface-container-low)] flex flex-col justify-center px-8 md:px-16 lg:px-24 py-20 relative">
+            
+            <!-- SIGN IN FORM -->
+            <div class="w-full max-w-lg mx-auto card-tonal shadow-sunlight" id="signin-container">
+                <header class="mb-12">
+                    <h3 class="display-lg text-4xl text-[var(--on-surface)] leading-none mb-3">Ravie de vous revoir</h3>
+                    <p class="label-md opacity-60">Espace Privé Coopérative</p>
+                </header>
+
+                <form onsubmit="event.preventDefault(); window.location.href='home.html'" class="space-y-8">
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="label-md block">Email Professionnel</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-[var(--on-surface-variant)] opacity-40">person</span>
+                                <input class="input-editorial w-full pl-14" placeholder="directeur@saffron.ma" type="email" required/>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label class="label-md block">Mot de passe</label>
+                                <a href="#" class="text-[var(--secondary)] font-bold text-xs hover:underline">Oublié ?</a>
+                            </div>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-[var(--on-surface-variant)] opacity-40">lock</span>
+                                <input class="input-editorial w-full pl-14" placeholder="••••••••" type="password" required/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <button type="submit" class="btn-primary w-full text-lg">Se connecter</button>
+                    </div>
+
+                    <p class="text-center font-bold text-sm text-[var(--on-surface-variant)] mt-10">
+                        Nouveau membre ? 
+                        <button class="text-[var(--primary)] hover:underline" onclick="toggleAuth('signup')" type="button">Rejoindre l'Horizon</button>
+                    </p>
+                </form>
+            </div>
+
+            <!-- SIGN UP FORM (Multi-step) -->
+            <div class="hidden w-full max-w-lg mx-auto card-tonal shadow-sunlight" id="signup-container">
+                <header class="mb-10">
+                    <h3 class="display-lg text-4xl text-[var(--on-surface)] leading-none mb-3">Bienvenue parmi nous.</h3>
+                    <p class="label-md opacity-60">Transition Numérique</p>
+                </header>
+
+                <!-- Progress Bar -->
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="flex-1 h-1.5 bg-[var(--surface-container-highest)] rounded-full overflow-hidden">
+                        <div id="progress-bar" class="w-1/2 h-full bg-[var(--primary-container)] transition-all duration-700"></div>
+                    </div>
+                    <span id="step-count" class="label-md text-[var(--primary)]">1 / 2</span>
+                </div>
+
+                <!-- Step 1 -->
+                <div id="step-1" class="space-y-8 animate-fade-in">
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="space-y-2">
+                            <label class="label-md block">Nom de la Coopérative</label>
+                            <input class="input-editorial w-full" placeholder="Ex: Coopérative Tifawin" type="text"/>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="label-md block">Secteur</label>
+                                <select class="input-editorial w-full appearance-none">
+                                    <option>Agriculture</option>
+                                    <option>Artisanat</option>
+                                    <option>Tourisme</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="label-md block">Region</label>
+                                <select class="input-editorial w-full appearance-none">
+                                    <option>Souss-Massa</option>
+                                    <option>Marrakech-Safi</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-primary w-full" onclick="nextStep()" type="button">Continuer</button>
+                    <button class="w-full text-[var(--on-surface-variant)] font-bold text-xs hover:underline" onclick="toggleAuth('signin')" type="button">Retour à la connexion</button>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step-2" class="hidden space-y-8 animate-fade-in">
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <label class="label-md block">Vision d'investissement</label>
+                            <textarea class="input-editorial w-full resize-none" placeholder="Vos objectifs de croissance..." rows="4"></textarea>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="label-md block">Document de Certification</label>
+                            <div class="bg-[var(--surface-container-low)] border-2 border-dashed border-[var(--outline-variant)] rounded-[32px] p-10 text-center hover:bg-[var(--surface-container-highest)] transition-all">
+                                <span class="material-symbols-outlined text-[var(--primary)] text-4xl mb-2">cloud_upload</span>
+                                <p class="text-sm font-bold opacity-60">Glissez vos fichiers PDF ici</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <button class="btn-primary w-full" onclick="window.location.href='home.html'" type="button">Finaliser l'Inscription</button>
+                        <button class="text-[var(--on-surface-variant)] font-bold text-xs flex items-center justify-center gap-2 hover:text-[var(--primary)] transition-colors" onclick="prevStep()" type="button">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span> Modifier l'étape 1
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Small -->
+            <footer class="mt-auto pt-12 flex justify-between items-center text-[10px] uppercase tracking-[3px] text-[var(--on-surface-variant)] font-bold opacity-30">
+                <span>© 2026 CoopInvest AI</span>
+                <div class="flex gap-6">
+                    <a href="#">Confidentialité</a>
+                    <a href="#">Aide</a>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        function toggleAuth(mode) {
+            const signin = document.getElementById('signin-container');
+            const signup = document.getElementById('signup-container');
+            if(mode === 'signup') {
+                signin.classList.add('hidden');
+                signup.classList.remove('hidden');
+            } else {
+                signup.classList.add('hidden');
+                signin.classList.remove('hidden');
+            }
+        }
+
+        function nextStep() {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+            document.getElementById('progress-bar').classList.replace('w-1/2', 'w-full');
+            document.getElementById('step-count').textContent = "2 / 2";
+        }
+
+        function prevStep() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            document.getElementById('progress-bar').classList.replace('w-full', 'w-1/2');
+            document.getElementById('step-count').textContent = "1 / 2";
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+             if (window.initPageAnimations) window.initPageAnimations();
+        });
+    </script>
+
+    <!-- Universal Night Mode Toggle -->
+    <button id='floating-theme-toggle' onclick='toggleTheme()' style='position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: var(--primary, #A03B00); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s;' onmouseover='this.style.transform="scale(1.1)"' onmouseout='this.style.transform="scale(1)"'>🌙</button>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            const btn = document.getElementById('floating-theme-toggle');
+            if(btn) btn.innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.addEventListener("DOMContentLoaded", () => {
+                const btn = document.getElementById('floating-theme-toggle');
+                if(btn) btn.innerText = '☀️';
+            });
+        }
+    </script>
+</body>
+
+</html>

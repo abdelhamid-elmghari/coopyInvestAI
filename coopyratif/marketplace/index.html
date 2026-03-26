@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marché Coopy — Trésors du Draâ-Tafilalet</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Saffron Horizon Palette */
+            --orange:     #E8611A;
+            --orange-dk:  #7A2800;
+            --orange-lt:  #FF8C42;
+            --gold:       #FFB347;
+            --bg:         #FFF8F3;
+            --card:       #FFFFFF;
+            --accent:     #FFF0E6;
+            --border:     #F0D5C0;
+            --text:       #2C1A0E;
+            --muted:      #8A6A55;
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            
+            --max-width: 1400px;
+            --nav-bg: rgba(255,248,243,0.85);
+        }
+
+        /* Base & Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'DM Sans', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        body.dark-mode {
+            --bg: #0D0805;
+            --card: #1A120D;
+            --accent: #261A12;
+            --border: #3D291F;
+            --text: #FFF5F0;
+            --muted: #A38C80;
+            --nav-bg: rgba(13,8,5,0.85);
+            /* Contrast-optimized Saffron variations */
+            --orange: #FF7026;
+            --orange-dk: #FF9E66;
+            --orange-lt: #FFB38A;
+            --gold: #FFC47D;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 5%; }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--orange-dk);
+        }
+        
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-link { font-size: 0.9rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--orange); }
+
+        /* Hero */
+        .hero {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--orange-dk) 0%, var(--orange) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 30-15 30L15 30z' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto 2.5rem; }
+
+        /* Filters */
+        .controls {
+            padding: 3rem 0;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 72px;
+            z-index: 900;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius-full);
+            background: var(--accent);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--orange);
+            color: white;
+            border-color: var(--orange);
+            box-shadow: 0 10px 20px rgba(232, 97, 26, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Products */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+            padding: 4rem 0;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(122, 40, 0, 0.1);
+        }
+
+        .card-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(40px) scale(0.95); transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
+
+        /* Shimmer effect for cards */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            z-index: 10;
+            transition: all 0.7s;
+            pointer-events: none;
+        }
+        .card:hover::before { left: 200%; }
+
+        .card-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.8s;
+        }
+        .card:hover .card-img img { transform: scale(1.15) rotate(1deg); filter: brightness(1.1); }
+
+        .region-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--orange);
+            backdrop-filter: blur(5px);
+            z-index: 5;
+        }
+
+        .card-body { padding: 1.5rem; z-index: 5; position: relative; background: var(--card); }
+        
+        .card-title { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--orange-dk); line-height: 1.3; }
+        
+        .card-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; height: 3rem; overflow: hidden; }
+        
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .price { font-size: 1.4rem; font-weight: 700; color: var(--orange); }
+        
+        .buy-btn {
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .buy-btn:hover { background: var(--orange-dk); transform: translateY(-2px); }
+        .buy-btn:active { transform: scale(0.95); }
+
+        /* Footer */
+        footer {
+            background: var(--orange-dk);
+            color: white;
+            padding: 5rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-col h4 { margin-bottom: 1.5rem; color: var(--gold); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; opacity: 0.8; }
+        
+        .copyright { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body onload="initAnimations()">
+
+    <!-- Navigation -->
+    <nav>
+        <div class="brand">
+            <img src="../../assets/logo_coopinvest.png" alt="CoopInvest AI Logo" style="height: 50px; width: auto; object-fit: contain;" />
+            <span style="font-size: 1.2rem; margin-left: -5px;">Market</span>
+        </div>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-link">Accueil</a>
+            <a href="#" class="nav-link active">Boutique</a>
+            <a href="#" class="nav-link">Régions</a>
+            <a href="#" class="nav-link">Impact Social</a>
+        </div>
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Night Mode" style="border: none; background: transparent; font-size: 1.2rem; cursor: pointer;">🌙</button>
+            <div style="position: relative; cursor: pointer;">🛒 <span style="background: var(--orange); color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; position: absolute; top: -10px; right: -10px;">0</span></div>
+            <a href="#" style="font-weight: 700; color: var(--orange-dk); text-decoration: none;">Connexion</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="reveal">L'Essence du Sud Marocain</h1>
+            <p class="reveal">Découvrez des produits authentiques en direct des coopératives de Kelaat M'Gouna, Tinghir et Errachidia.</p>
+            <a href="#shop" class="buy-btn" style="padding: 1rem 2.5rem; border-radius: var(--radius-full); font-size: 1.1rem; text-decoration: none;">Découvrir les Collections</a>
+        </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <div class="controls" id="shop">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterData('all', this)">Tous les produits</button>
+                <button class="filter-btn" onclick="filterData('rose', this)">Vallée des Roses</button>
+                <button class="filter-btn" onclick="filterData('tinghir', this)">Oasis de Tinghir</button>
+                <button class="filter-btn" onclick="filterData('dates', this)">Palmeraies de Ziz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <main class="container">
+        <div class="product-grid" id="productGrid">
+            <!-- Data will be populated via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>CoopInvest Market</h4>
+                    <p>Propulser les coopératives marocaines vers le marché mondial grâce à l'IA et au commerce équitable.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Régions</h4>
+                    <ul>
+                        <li>Kelaat M'Gouna</li>
+                        <li>Tinghir</li>
+                        <li>Errachidia</li>
+                        <li>Ouarzazate</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li>Livraison</li>
+                        <li>Paiement Sécurisé</li>
+                        <li>Suivi de commande</li>
+                        <li>Contact</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 CoopInvest AI. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            /* Kelaat M'Gouna - Rose Valley */
+            { id: 1, category: 'rose', title: 'Eau de Rose Pure (250ml)', price: '65 MAD', region: 'Kelaat M\'Gouna', desc: 'Mélange distillé traditionnel 100% naturel pour la peau et la cuisine.', image: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Rose_and_water_bottle.jpg' },
+            { id: 2, category: 'rose', title: 'Huile Essentielle de Rose', price: '250 MAD', region: 'Kelaat M\'Gouna', desc: 'Concentré de Rose de Damas (Rosa Damascena) ultra-luxueux.', image: 'https://upload.wikimedia.org/wikipedia/commons/4/43/%2215_-_ITALY_-_crema_viso_con_oli_essenziali_naturali_-_face_cream_with_essential_oil_ecobio_spignatto_fai_da_te.jpg' },
+            { id: 3, category: 'rose', title: 'Savon Artisanal à la Rose', price: '25 MAD', region: 'Kelaat M\'Gouna', desc: 'Fabriqué à la main par la Coopérative El Ward.', image: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Savon_artisanal_naturel_-_Natural_handmade_soap_-_%D8%B5%D8%A7%D8%A8%D9%88%D9%86_%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A.jpg' },
+            { id: 4, category: 'rose', title: 'Pétales de Rose Séchées', price: '35 MAD', region: 'Kelaat M\'Gouna', desc: 'Pour infusion ou décoration, récoltés à la main.', image: 'https://upload.wikimedia.org/wikipedia/commons/4/47/Dried_rose_petals.jpg' },
+            
+            /* Tinghir - Oasis Area */
+            { id: 5, category: 'tinghir', title: 'Huile de Thym Bio', price: '60 MAD', region: 'Tinghir', desc: 'Issu de l\'agriculture sauvage des montagnes de l\'Atlas.', image: 'https://upload.wikimedia.org/wikipedia/commons/d/dd/ThymeEssentialOil.png' },
+            { id: 6, category: 'tinghir', title: 'Plantes Médicinales Séchées', price: '25 MAD', region: 'Tinghir', desc: 'Mélange de plantes endémiques pour tisanes thérapeutiques.', image: 'https://upload.wikimedia.org/wikipedia/commons/9/91/Medicinal_Herbs.jpg' },
+            
+            /* Errachidia - Dates & Honey */
+            { id: 7, category: 'dates', title: 'Dattes Medjool Premium (1kg)', price: '120 MAD', region: 'Errachidia', desc: 'Le "Roi des dates" des palmeraies de la Vallée du Ziz.', image: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Medjool_dates_as_luxury_item.jpg' },
+            { id: 8, category: 'dates', title: 'Miel de Sidr (Jujubier)', price: '180 MAD', region: 'Errachidia', desc: 'Miel rare et médicinal récolté dans les oasis sahariennes.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/960px-Runny_hunny.jpg' },
+            { id: 9, category: 'dates', title: 'Dattes Boufeggous (1kg)', price: '45 MAD', region: 'Errachidia', desc: 'Dates tendres et sucrées, spécialité locale de Tafilalet.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Dates005.jpg/960px-Dates005.jpg' }
+        ];
+
+        function renderProducts(filteredProducts) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = filteredProducts.map(p => `
+                <div class="card reveal active">
+                    <div class="card-img">
+                        <img src="${p.image}" alt="${p.title}">
+                        <span class="region-tag">${p.region}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${p.title}</h3>
+                        <p class="card-desc">${p.desc}</p>
+                        <div class="price-row">
+                            <span class="price">${p.price}</span>
+                            <button class="buy-btn">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterData(category, btn) {
+            // Update buttons
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Update items
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            renderProducts(filtered);
+        }
+
+        function initAnimations() {
+            renderProducts(products);
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('theme-toggle');
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            btn.innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            if (document.getElementById('theme-toggle')) {
+                document.getElementById('theme-toggle').innerText = '☀️';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - CoopInvest AI</title>
+
+    <!-- Preconnect to External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- AOS (Animate on Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <style>
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-color: var(--primary-orange);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        
+        .search-box input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            background: var(--bg-primary);
+            box-shadow: 0 0 0 4px rgba(0, 98, 51, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div class="logo-mark">C</div>
+                <span class="logo-text">CoopInvest AI</span>
+            </div>
+
+            <div class="desktop-menu">
+                <a href="investisur.html">Home</a>
+                <a href="investisur.html#principles">About</a>
+                <a href="investesur_oppertunty.html">Investusement</a>
+                <a href="cooperative_morocco.html">Cooperatives</a>
+                <a href="investisur.html#contact">Contact</a>
+            </div>
+
+            <div class="nav-buttons">
+                <select id="langSelector" class="btn-icon" style="width: 50px; font-size: 12px; padding: 6px;">
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                    <option value="fr">FR</option>
+                    <option value="es">ES</option>
+                </select>
+                <button id="darkModeToggle" class="btn-icon" title="Toggle Dark Mode">🌙</button>
+                <button class="btn-primary" onclick="window.location.href='login.html'">Go to Dashboard</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section style="padding: 80px 24px 60px; background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%); text-align: center; border-bottom: 1px solid var(--border-color);">
+        <div class="container" style="max-width: 800px;">
+            <h1 style="margin-bottom: 1rem; font-size: 2.5rem; letter-spacing: -0.5px;">All Investment Opportunities</h1>
+            <p style="color: var(--text-secondary); font-size: 1.15rem; line-height: 1.7;">Browse and invest in Morocco's finest cooperatives. Filter by category or search to find your perfect match.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section style="padding: 64px 24px;">
+        <div class="container">
+            <!-- Search & Filter -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search cooperatives...">
+                <button class="btn-primary">Search</button>
+            </div>
+
+            <!-- Filter Tags -->
+            <div class="filter-bar">
+                <button class="filter-btn active">All Categories</button>
+                <button class="filter-btn">Rose & Flowers 🌹</button>
+                <button class="filter-btn">Dates & Palms 🌴</button>
+                <button class="filter-btn">Herbs & Oils 🌿</button>
+                <button class="filter-btn">Artisan Crafts 🎨</button>
+            </div>
+
+            <!-- Cooperatives Grid -->
+            <div class="grid-3" style="margin-bottom: 3rem;">
+                <!-- Cooperative 1 -->
+                <div class="product-card card-hover glass-effect" onclick="goToPage('rose')" data-aos="fade-up">
+                    <div class="product-image">
+                        <img src="./images/cooperatives/coop_roses.png" alt="Rose Valley Collective">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rose Valley Collective</h3>
+                        <p class="product-description">Kelaat Mgouna | Rose Water | 60 hectares</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.5rem 0;">Located in the heart of the rose-growing region</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="product-price">$12K</span>
+                            <span class="product-badge" style="background: var(--success);">Available</span>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                            <strong>ROI:</strong> 18-22% | <strong>Investors:</strong> 150+
+                        </p>
+                        <button class="btn-primary w-full">View Investment</button>
+                    </div>
+                </div>
+
+                <!-- Cooperative 2 -->
+                <div class="product-card card-hover glass-effect" onclick="window.location.href='medjool_dates.html'" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image">
+                        <img src="./images/cooperatives/coop_dates.png" alt="Date Palm Oasis">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Date Palm Oasis</h3>
+                        <p class="product-description">Errachidia | Premium Dates | Medjool</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.5rem 0;">World-class Medjool date production</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="product-price">$15K</span>
+                            <span class="product-badge" style="background: var(--success);">Available</span>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                            <strong>ROI:</strong> 19-23% | <strong>Investors:</strong> 98
+                        </p>
+                        <button class="btn-primary w-full">View Investment</button>
+                    </div>
+                </div>
+
+                <!-- Cooperative 3 -->
+                <div class="product-card card-hover glass-effect" onclick="goToPage('herbs')" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <img src="./images/cooperatives/coop_herbs.png" alt="Tinghir Herbs">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tinghir Herbs</h3>
+                        <p class="product-description">Tinghir | Medicinal Plants & Oils</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.5rem 0;">Premium organic herbal products</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="product-price">$8.5K</span>
+                            <span class="product-badge" style="background: var(--success);">Available</span>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                            <strong>ROI:</strong> 20-24% | <strong>Investors:</strong> 89
+                        </p>
+                        <button class="btn-primary w-full">View Investment</button>
+                    </div>
+                </div>
+
+                <!-- Cooperative 4 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-image">
+                        <img src="./images/cooperatives/about_heritage.png" alt="Berber Crafts Collective">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Berber Crafts Collective</h3>
+                        <p class="product-description">Tamegroute | Handmade Ceramics</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.5rem 0;">Traditional pottery and artisan crafts</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="product-price">$6.2K</span>
+                            <span class="product-badge" style="background: var(--success);">Available</span>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                            <strong>ROI:</strong> 17-21% | <strong>Investors:</strong> 67
+                        </p>
+                        <button class="btn-primary w-full">View Investment</button>
+                    </div>
+                </div>
+
+                <!-- Cooperative 5 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-image">
+                        <img src="./images/cooperatives/hero-header.png" alt="Argon Oil Producers">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Argon Oil Producers</h3>
+                        <p class="product-description">Essaouira | Pure Argon Oil</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.5rem 0;">Organic argon oil extraction cooperative</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="product-price">$11K</span>
+                            <span class="product-badge" style="background: #F59E0B;">Limited Spots</span>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                            <strong>ROI:</strong> 21-25% | <strong>Investors:</strong> 132
+                        </p>
+                        <button class="btn-primary w-full">View Investment</button>
+                    </div>
+                </div>
+
+                <!-- Cooperative 6 -->
+                <div class="product-card card-hover glass-effect" data-aos="fade-up" data-aos-delay="500">
+                    <div class="product-image">
+                        <img src="../assets/images/cooperatives/find_partner.png" alt="Grain & Cereal Union">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Grain & Cereal Union</h3>
+                        <p class="product-description">Meknes | Organic Grains</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.5rem 0;">Cooperative farming sustainable agriculture</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="product-price">$9.8K</span>
+                            <span class="product-badge" style="background: var(--success);">Available</span>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                            <strong>ROI:</strong> 16-20% | <strong>Investors:</strong> 112
+                        </p>
+                        <button class="btn-primary w-full">View Investment</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div style="text-align: center;">
+                <button class="btn-secondary" onclick="loadMore(this, 'opportunities')">Load More Opportunities</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="hero-gradient" style="padding: 64px 24px;">
+        <div style="max-width: 896px; margin: 0 auto; text-align: center;">
+            <h2 style="color: white; margin-bottom: 1.5rem;">Start Your Investment Journey</h2>
+            <p style="font-size: 1.125rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 2rem;">Choose an opportunity above or return to explore our dashboard</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="window.location.href='./dashboard.html'">View Your Portfolio</button>
+                <button class="btn-secondary" style="color: white; border-color: white;" onclick="window.location.href='investisur.html'">Back to Home</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="logo-mark" style="margin-bottom: 1rem;">C</div>
+                    <p style="color: #aaa;">Connecting investors with cooperative excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="investesur_oppertunty.html">Investusement</a></li>
+                        <li><a href="cooperative_morocco.html">Cooperatives</a></li>
+                        <li><a href="investisur.html">Home</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; margin-top: 2rem;">
+                <p style="color: #aaa;">© 2024 CoopInvest AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="./js/script.js"></script>
+
+    <script>
+        // Initialize AOS
+        if (typeof AOS !== 'undefined') {
+            AOS.init();
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                console.log('Filtering by: ' + this.textContent);
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            console.log('Searching for: ' + this.value);
+        });
+    </script>
+</body>
+
+</html>

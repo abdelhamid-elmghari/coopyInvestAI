@@ -1,0 +1,95 @@
+/* components.css - The Earth & Ether Framework */
+
+/* Soft Pebble Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+    color: var(--on-primary);
+    padding: 1.25rem 2.5rem;
+    border-radius: 9999px; /* full rounded */
+    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(43, 22, 7, 0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(43, 22, 7, 0.12);
+}
+
+.btn-secondary {
+    background-color: var(--surface-container-highest);
+    color: var(--primary);
+    padding: 1rem 2rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--surface-dim);
+}
+
+/* Tonal Layering Cards */
+.card-tonal {
+    background: var(--surface-container-lowest);
+    border-radius: 1.5rem; /* xl radius */
+    padding: 2.5rem;
+    transition: all 0.3s ease;
+    box-shadow: none; /* No grey shadows */
+}
+
+/* Ambient "Sunlight" Shadows */
+.shadow-sunlight {
+    box-shadow: 0 12px 32px -4px rgba(43, 22, 7, 0.06);
+}
+
+.card-tonal:hover {
+    box-shadow: 0 12px 32px -4px rgba(43, 22, 7, 0.1);
+    transform: translateY(-4px);
+}
+
+/* Input Fields (Ghost Border) */
+.input-editorial {
+    background-color: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    color: var(--on-surface);
+    transition: all 0.3s ease;
+}
+
+.input-editorial:focus {
+    outline: none;
+    border-color: rgba(160, 59, 0, 0.4); /* primary at 40% */
+    box-shadow: 0 0 0 4px rgba(160, 59, 0, 0.1);
+}
+
+/* Glassmorphism for AI */
+.glass-ai {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(162, 104, 0, 0.1);
+}
+
+.glass-ai::before {
+    content: "";
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(135deg, var(--tertiary-container), var(--primary-container));
+    z-index: -1;
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: destination-out;
+}
